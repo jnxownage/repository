@@ -1,0 +1,132 @@
+#include <stdio.h>
+
+int main() {
+    int opcao = 0;
+    int codigo, quantidade;
+    float valor = 0, subtotal = 0, total = 0;
+
+    do {
+        printf("\n--- MENU PRINCIPAL ---\n");
+        printf("1 - Material de Limpeza\n");
+        printf("2 - Venda de Alimentos\n");
+        printf("3 - Padaria\n");
+        printf("4 - Pagamento\n");
+        printf("5 - Sair\n");
+        printf("Escolha: ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+
+            case 1:
+
+                printf("\nMaterial de Limpeza\n");
+                printf("11 - Detergente  R$1.99\n");
+                printf("12 - Sabao       R$8.99\n");
+                printf("13 - Esponja     R$1.50\n");
+                printf("14 - Amaciante   R$15.00\n");
+                printf("0  - Voltar\n");
+
+                printf("Codigo do produto: ");
+                scanf("%d", &codigo);
+
+                if (codigo == 0)
+                    break;
+
+                if (codigo == 11) valor = 1.99;
+                else if (codigo == 12) valor = 8.99;
+                else if (codigo == 13) valor = 1.50;
+                else if (codigo == 14) valor = 15.00;
+                else {
+                    printf("Codigo invalido\n");
+                    break;
+                }
+
+                printf("Quantidade: ");
+                scanf("%d", &quantidade);
+
+                subtotal = valor * quantidade;
+                total += subtotal;
+
+                printf("Subtotal: R$ %.2f\n", subtotal);
+                break;
+
+            case 2: 
+
+                printf("\nVenda de Alimentos\n");
+                printf("21 - Cafe R$19.99\n");
+                printf("22 - Leite 1lt R$5.90\n");
+                printf("23 - Arroz 1kg R$4.50\n");
+                printf("24 - Feijao Preto 1kg R$8.00\n");
+                printf("25 - Acucar 1kg R$5.00\n");
+                printf("0  - Voltar\n");
+
+                printf("Codigo do produto: ");
+                scanf("%d", &codigo);
+
+                if (codigo == 0)
+                    break;
+
+                if (codigo == 21) valor = 19.99;
+                else if (codigo == 22) valor = 5.90;
+                else if (codigo == 23) valor = 4.50;
+                else if (codigo == 24) valor = 8.00;
+                else {
+                    printf("Codigo invalido\n");
+                    break;
+                }
+
+                printf("Quantidade: ");
+                scanf("%d", &quantidade);
+
+                subtotal = valor * quantidade;
+                total += subtotal;
+
+                printf("Subtotal: R$ %.2f\n", subtotal);
+                break;
+
+            case 3:
+
+                printf("\nPadaria\n");
+                printf("31 - Pao De Forma   R$9.50\n");
+                printf("32 - Pao De Integral     R$12.50\n");
+                printf("33 - Pao Frances Unid.  R$1.90\n");
+                printf("34 - Sonho   R$8.50\n");
+                printf("0  - Voltar\n");
+
+                printf("Codigo do produto: ");
+                scanf("%d", &codigo);
+
+                if (codigo == 0)
+                    break;
+
+                if (codigo == 31) valor = 9.59;
+                else if (codigo == 32) valor = 12.50;
+                else if (codigo == 33) valor = 4.50;
+                else if (codigo == 34) valor = 8.50;
+                else {
+                    printf("Codigo invalido\n");
+                    break;
+                }
+
+                printf("Quantidade: ");
+                scanf("%d", &quantidade);
+
+                subtotal = valor * quantidade;
+                total += subtotal;
+
+                printf("Subtotal: R$ %.2f\n", subtotal);
+                break;
+
+            case 5:
+                printf("\nTotal da compra: R$ %.2f\n", total);
+                printf("Saindo...\n");
+                break;
+
+            default:
+                printf("Opcao invalida\n");
+        }
+
+    } while (opcao != 5);
+
+    return 0;
+}
